@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+/* --- THE CENTERING FIX --- */
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+  overflow: hidden;
+}
+
+.bloom-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* --- STATE 1: PULSING HEART --- */
+.pulse-heart {
+  font-size: 6rem;
+  cursor: pointer;
+  animation: heartPulse 1.5s infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.3));
+}
+
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.click-hint {
+  font-family: 'Quicksand', sans-serif;
+  color: #ff4d6d;
+  margin-top: 20px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* --- STATE 2: MESSAGE CARD --- */
+.message-card {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  padding: 50px 30px;
+  border-radius: 30px;
+  box-shadow: 0 20px 50px rgba(255, 77, 109, 0.2);
+  position: relative;
+  animation: cardGrow 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+@keyframes cardGrow {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.heart-bg {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 10rem;
+  opacity: 0.05;
+  transform: rotate(20deg);
+}
+
+.text-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.dear-name {
+  font-family: 'Dancing Script', cursive;
+  color: #ff4d6d;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.heartfelt-note {
+  font-family: 'Quicksand', sans-serif;
+  color: #592e34;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.main-question {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  color: #ff4d6d;
+  margin-bottom: 30px;
+}
+
+.yes-button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 15px 45px;
+  border-radius: 50px;
+  font-size: 1.5rem;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+.yes-button:hover {
+  transform: scale(1.1);
+  background: #c9184a;
+}
